@@ -1,0 +1,847 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Predictive Risk Analysis | Pandion Tactical Consulting</title>
+
+    <meta name="description" content="Pandion Tactical develops custom machine learning models using client data to support predictive security analysis, risk assessment, and operational planning.">
+
+    <link rel="icon" href="asset/favicon.ico">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ==========================================
+           PREDICTIVE RISK ANALYSIS PAGE
+        ========================================== */
+
+        .risk-hero {
+            min-height: 75vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: linear-gradient( rgba(12, 14, 12, 0.65), rgba(12, 14, 12, 0.88) ), url("asset/background_new.jpg") center/cover no-repeat;
+        }
+
+        .risk-hero-content {
+            position: relative;
+            z-index: 2;
+            width: min(1100px, 86%);
+            margin: 0 auto;
+            padding: 160px 0 100px;
+        }
+
+        .risk-kicker {
+            color: #929879;
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .risk-hero h1 {
+            max-width: 850px;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.12;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+            .risk-hero h1 span {
+                color: #929879;
+            }
+
+        .risk-hero p {
+            max-width: 680px;
+            color: #c2c4bc;
+            font-size: 1.05rem;
+            line-height: 1.85;
+        }
+
+        .risk-section {
+            padding: 100px 8%;
+        }
+
+        .risk-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .risk-section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .risk-section p {
+            max-width: 850px;
+            color: #b9bcb2;
+            line-height: 1.85;
+        }
+
+        .risk-intro {
+            background: #171a16;
+        }
+
+        .risk-intro-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 75px;
+            align-items: center;
+        }
+
+        .risk-highlight {
+            border-left: 2px solid #858b69;
+            padding: 25px 30px;
+            background: rgba(133, 139, 105, 0.08);
+        }
+
+            .risk-highlight h3 {
+                font-size: 1.3rem;
+                font-weight: 400;
+                margin-bottom: 15px;
+            }
+
+            .risk-highlight p {
+                font-size: 0.95rem;
+                margin: 0;
+            }
+
+        .risk-process {
+            background: #111310;
+        }
+
+        .risk-process-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: #34382e;
+            border: 1px solid #34382e;
+            margin-top: 50px;
+        }
+
+        .risk-process-card {
+            background: #171a16;
+            padding: 35px;
+            min-height: 230px;
+        }
+
+        .risk-number {
+            color: #858b69;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 25px;
+        }
+
+        .risk-process-card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .risk-process-card p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .risk-data {
+            background: linear-gradient( rgba(13, 16, 12, 0.91), rgba(13, 16, 12, 0.95) ), url("asset/background2.jpg") center/cover no-repeat;
+        }
+
+        .risk-data-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .risk-data-list {
+            margin-top: 30px;
+            border-top: 1px solid #414638;
+        }
+
+        .risk-data-item {
+            padding: 17px 0;
+            border-bottom: 1px solid #414638;
+            color: #c4c6bd;
+            font-size: 0.95rem;
+        }
+
+            .risk-data-item span {
+                color: #929879;
+                margin-right: 12px;
+            }
+
+        .risk-visual {
+            padding: 35px;
+            background: rgba(20, 24, 18, 0.75);
+            border: 1px solid #454b39;
+        }
+
+        .risk-visual-label {
+            color: #929879;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            margin-bottom: 25px;
+        }
+
+        .risk-visual-bar {
+            height: 7px;
+            background: #30352a;
+            margin: 12px 0 25px;
+            overflow: hidden;
+        }
+
+            .risk-visual-bar span {
+                display: block;
+                height: 100%;
+                background: #858b69;
+            }
+
+        .risk-visual-caption {
+            display: flex;
+            justify-content: space-between;
+            color: #b9bcb2;
+            font-size: 0.8rem;
+        }
+
+        .risk-applications {
+            background: #171a16;
+        }
+
+        .risk-application-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .risk-application {
+            border-top: 1px solid #858b69;
+            padding-top: 25px;
+        }
+
+            .risk-application h3 {
+                font-size: 1.15rem;
+                font-weight: 500;
+                margin-bottom: 15px;
+            }
+
+            .risk-application p {
+                font-size: 0.9rem;
+            }
+
+        .risk-bottom {
+            background: #111310;
+            text-align: center;
+        }
+
+            .risk-bottom p {
+                margin: 0 auto 25px;
+            }
+
+            .risk-bottom .text-link {
+                display: inline-block;
+                margin-top: 20px;
+            }
+
+        .risk-disclaimer {
+            color: #85897d !important;
+            font-size: 0.85rem;
+            margin-top: 35px !important;
+        }
+
+        @media (max-width: 750px) {
+
+            .risk-section {
+                padding: 75px 7%;
+            }
+
+            .risk-intro-grid,
+            .risk-data-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .risk-process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .risk-application-list {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .risk-hero-content {
+                width: 86%;
+                padding-top: 140px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ==========================================
+         NAVIGATION
+    ========================================== -->
+
+    <nav class="nav">
+
+        <a href="index.html" class="logo">
+            <img src="asset/PTLogoWhite.png" alt="Pandion Tactical Consulting">
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#capabilities">Capabilities</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+
+    </nav>
+
+
+    <!-- ==========================================
+         HERO
+    ========================================== -->
+
+    <header class="risk-hero">
+
+        <div class="risk-hero-content">
+
+            <div class="risk-kicker">
+                Intelligence Through Technology
+            </div>
+
+            <h1>
+                Predictive Intelligence.
+                <span>Proactive Security.</span>
+            </h1>
+
+            <p>
+                Developing custom machine learning models that leverage
+                your organization's data to identify patterns, evaluate
+                potential threats, and support smarter security planning
+                and risk mitigation.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         INTRODUCTION
+    ========================================== -->
+
+    <section class="risk-section risk-intro">
+
+        <div class="risk-inner risk-intro-grid">
+
+            <div>
+
+                <div class="risk-kicker">
+                    A Data-Driven Approach
+                </div>
+
+                <h2>
+                    Your data. Your environment.
+                    More informed decisions.
+                </h2>
+
+                <p>
+                    Every organization generates information that can
+                    provide valuable insight into its security posture
+                    and operational environment. Incident reports,
+                    access records, geographic information, historical
+                    events, and other internal datasets can reveal
+                    patterns that are difficult to identify through
+                    traditional analysis alone.
+                </p>
+
+                <p>
+                    Pandion Tactical works with clients to explore,
+                    develop, and implement machine learning models
+                    tailored to their specific data and operational
+                    requirements.
+                </p>
+
+                <p>
+                    The objective is to move beyond simply documenting
+                    what has happened and begin evaluating what the
+                    available information may indicate about future
+                    conditions and potential risk.
+                </p>
+
+            </div>
+
+            <div class="risk-highlight">
+
+                <h3>
+                    From historical data to predictive insight.
+                </h3>
+
+                <p>
+                    By combining client-provided information with
+                    appropriate analytical methods, organizations can
+                    explore emerging trends, identify risk indicators,
+                    and develop a more proactive approach to security
+                    planning and resource allocation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         DEVELOPMENT PROCESS
+    ========================================== -->
+
+    <section class="risk-section risk-process">
+
+        <div class="risk-inner">
+
+            <div class="risk-kicker">
+                Model Development
+            </div>
+
+            <h2>
+                Built around your operational environment.
+            </h2>
+
+            <p>
+                Predictive models are not one-size-fits-all.
+                Their value depends on the quality of the underlying
+                data, the questions being asked, and how the results
+                will be used. Our approach begins with understanding
+                the client's environment and developing an analytical
+                solution around its specific requirements.
+            </p>
+
+
+            <div class="risk-process-grid">
+
+                <div class="risk-process-card">
+
+                    <div class="risk-number">
+                        01 / DISCOVERY
+                    </div>
+
+                    <h3>
+                        Data Assessment
+                    </h3>
+
+                    <p>
+                        Evaluate available client datasets, existing
+                        information systems, data quality, and
+                        operational objectives. Identify useful
+                        information sources and opportunities for
+                        analysis.
+                    </p>
+
+                </div>
+
+
+                <div class="risk-process-card">
+
+                    <div class="risk-number">
+                        02 / DEVELOPMENT
+                    </div>
+
+                    <h3>
+                        Model Development
+                    </h3>
+
+                    <p>
+                        Develop and train machine learning models
+                        using relevant historical data. Select
+                        analytical methods based on the client's
+                        objectives, available information, and
+                        specific risk factors.
+                    </p>
+
+                </div>
+
+
+                <div class="risk-process-card">
+
+                    <div class="risk-number">
+                        03 / VALIDATION
+                    </div>
+
+                    <h3>
+                        Testing & Evaluation
+                    </h3>
+
+                    <p>
+                        Evaluate model performance against historical
+                        information and relevant test data. Assess
+                        accuracy, limitations, false positives, and
+                        reliability before considering operational use.
+                    </p>
+
+                </div>
+
+
+                <div class="risk-process-card">
+
+                    <div class="risk-number">
+                        04 / APPLICATION
+                    </div>
+
+                    <h3>
+                        Operational Integration
+                    </h3>
+
+                    <p>
+                        Explore ways to incorporate model outputs into
+                        reporting, dashboards, existing applications,
+                        and planning workflows to make analytical
+                        results useful to decision-makers.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         CLIENT DATA
+    ========================================== -->
+
+    <section class="risk-section risk-data">
+
+        <div class="risk-inner risk-data-layout">
+
+            <div>
+
+                <div class="risk-kicker">
+                    Leveraging Existing Information
+                </div>
+
+                <h2>
+                    Meaningful intelligence starts with the data
+                    you already have.
+                </h2>
+
+                <p>
+                    Organizations do not necessarily need to build
+                    an entirely new data infrastructure to begin
+                    exploring predictive analytics. Existing
+                    information may provide a valuable foundation
+                    for model development.
+                </p>
+
+                <p>
+                    Depending on the project, relevant information
+                    may include:
+                </p>
+
+                <div class="risk-data-list">
+
+                    <div class="risk-data-item">
+                        <span>01</span> Historical incident and event reports
+                    </div>
+
+                    <div class="risk-data-item">
+                        <span>02</span> Access control and security records
+                    </div>
+
+                    <div class="risk-data-item">
+                        <span>03</span> Geographic and location-based data
+                    </div>
+
+                    <div class="risk-data-item">
+                        <span>04</span> Environmental and external datasets
+                    </div>
+
+                    <div class="risk-data-item">
+                        <span>05</span> Operational activity and reporting data
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="risk-visual">
+
+                <div class="risk-visual-label">
+                    CONCEPTUAL MODEL DEVELOPMENT WORKFLOW
+                </div>
+
+                <h3>
+                    Client Data
+                </h3>
+
+                <p>
+                    Existing records and information sources
+                </p>
+
+                <div class="risk-visual-bar">
+                    <span style="width: 100%;"></span>
+                </div>
+
+                <h3>
+                    Data Processing
+                </h3>
+
+                <p>
+                    Organization, normalization, and feature development
+                </p>
+
+                <div class="risk-visual-bar">
+                    <span style="width: 75%;"></span>
+                </div>
+
+                <h3>
+                    Machine Learning
+                </h3>
+
+                <p>
+                    Model training, testing, and evaluation
+                </p>
+
+                <div class="risk-visual-bar">
+                    <span style="width: 55%;"></span>
+                </div>
+
+                <h3>
+                    Predictive Insight
+                </h3>
+
+                <p>
+                    Risk indicators and decision-support outputs
+                </p>
+
+                <div class="risk-visual-bar">
+                    <span style="width: 35%;"></span>
+                </div>
+
+                <div class="risk-visual-caption">
+                    <span>DATA</span>
+                    <span>ANALYSIS</span>
+                    <span>INSIGHT</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         APPLICATIONS
+    ========================================== -->
+
+    <section class="risk-section risk-applications">
+
+        <div class="risk-inner">
+
+            <div class="risk-kicker">
+                Practical Applications
+            </div>
+
+            <h2>
+                Applying predictive analytics to security planning.
+            </h2>
+
+            <p>
+                Custom models can be developed to address a variety
+                of security and operational challenges. The specific
+                application depends on the available data, the
+                organization's objectives, and the risks it needs
+                to understand.
+            </p>
+
+
+            <div class="risk-application-list">
+
+                <div class="risk-application">
+
+                    <h3>
+                        Threat & Risk Analysis
+                    </h3>
+
+                    <p>
+                        Analyze historical events and relevant
+                        indicators to identify patterns, evaluate
+                        changing conditions, and support risk
+                        assessments.
+                    </p>
+
+                </div>
+
+
+                <div class="risk-application">
+
+                    <h3>
+                        Security Resource Planning
+                    </h3>
+
+                    <p>
+                        Explore trends in incident activity and
+                        operational demand to help inform staffing,
+                        patrol coverage, and allocation of security
+                        resources.
+                    </p>
+
+                </div>
+
+
+                <div class="risk-application">
+
+                    <h3>
+                        Geographic Risk Assessment
+                    </h3>
+
+                    <p>
+                        Combine geographic and historical information
+                        to identify areas of interest and support
+                        location-based security planning.
+                    </p>
+
+                </div>
+
+
+                <div class="risk-application">
+
+                    <h3>
+                        Vulnerability Prioritization
+                    </h3>
+
+                    <p>
+                        Incorporate relevant facility, incident, and
+                        operational information to help prioritize
+                        potential vulnerabilities and mitigation
+                        efforts.
+                    </p>
+
+                </div>
+
+
+                <div class="risk-application">
+
+                    <h3>
+                        Trend Identification
+                    </h3>
+
+                    <p>
+                        Evaluate changes in historical activity and
+                        emerging patterns that may warrant additional
+                        attention or operational review.
+                    </p>
+
+                </div>
+
+
+                <div class="risk-application">
+
+                    <h3>
+                        Decision Support
+                    </h3>
+
+                    <p>
+                        Translate analytical findings into useful
+                        reporting and visualizations that help
+                        leadership make more informed decisions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         CONCLUSION / CONTACT
+    ========================================== -->
+
+    <section class="risk-section risk-bottom">
+
+        <div class="risk-inner">
+
+            <div class="risk-kicker">
+                Predictive Intelligence
+            </div>
+
+            <h2>
+                A more proactive approach to security.
+            </h2>
+
+            <p>
+                The right analytical model can help organizations
+                better understand their environment, recognize
+                potential risks, and make more informed decisions
+                about how to prepare for what comes next.
+            </p>
+
+            <p>
+                Let's explore how your organization's data can
+                support a more informed approach to security
+                planning and risk mitigation.
+            </p>
+
+            <a href="index.html#contact" class="text-link">
+                Discuss a Project
+            </a>
+
+            <p class="risk-disclaimer">
+                Predictive models provide analytical estimates
+                based on available data and defined assumptions.
+                Outputs should be evaluated alongside professional
+                judgment and operational context.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <p>
+            © <span id="year"></span> Kevin Byrd LLC.
+            dba Pandion Tactical Consulting.
+        </p>
+
+        <p>
+            CAGE Code 15US4
+        </p>
+
+    </footer>
+
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
