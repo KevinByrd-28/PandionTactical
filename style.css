@@ -405,14 +405,18 @@ a {
     text-transform: uppercase;
 }
 
-    .text-link span {
+    .text-link i {
         color: var(--olive);
         font-size: 16px;
-        transition: transform .2s;
+        transition: transform .4s;
     }
 
-    .text-link:hover span {
-        transform: translate(4px, -3px);
+    .text-link:hover i {
+        transform: rotate(90deg);
+    }
+
+    .out:hover i {
+        transform: translate(10px, 0px) !important;
     }
 
 .approach {
@@ -572,13 +576,17 @@ a {
         letter-spacing: .15em;
         text-transform: uppercase;
         cursor: pointer;
-        transition: background .25s, color .25s;
+        transition: background .4s, color .4s, transform .4s;
     }
 
         .contact-form button:hover {
             background: var(--olive);
             color: var(--ink);
         }
+
+            .contact-form button:hover i {
+                transform: translate(10px, 0px);
+            }
 
 .footer {
     padding: 45px clamp(22px, 9vw, 140px) 25px;
